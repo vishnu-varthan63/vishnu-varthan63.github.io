@@ -1,131 +1,325 @@
 (() => {
-  const spreads = Array.from(document.querySelectorAll(".spread"));
-  const tabs = Array.from(document.querySelectorAll(".tab-pill"));
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const pageLabel = document.getElementById("pageLabel");
-  const dotBar = document.getElementById("dotBar");
-  const openDossierBtn = document.getElementById("openDossierBtn");
+  const pages = Array.from(document.querySelectorAll(".ds-page"));
+  const contentItems = Array.from(document.querySelectorAll(".ds-contents-item"));
+  const contentsBtn = document.getElementById("contentsBtn");
+  const contentsMenu = document.getElementById("contentsMenu");
+  const capsulePrevBtn = document.getElementById("capsulePrevBtn");
+  const capsuleNextBtn = document.getElementById("capsuleNextBtn");
+  const capsuleCount = document.getElementById("capsuleCount");
+  const capsuleLabel = document.getElementById("capsuleLabel");
+  const capsuleTicks = document.getElementById("capsuleTicks");
 
-  const titles = [
-    "Cover",
-    "Profile & Skills",
-    "Case Study 01: Retail O2C",
-    "Case Study 02: E-Commerce BI",
-    "Case Study 03: Sales MIS",
-    "Contact & Repos"
+  const casesData = [
+    {
+      kicker: "CASE FILE 01",
+      title: "Retail Order-to-Cash Process Optimization",
+      brief: "Audited OmniCart's 46.5-hour Order-to-Cash lifecycle and engineered a future-state workflow eliminating 4 redundant manual approval handoffs.",
+      outcomes: [
+        "Cut simulated total O2C cycle time by 35.1% (46.5 hrs to 30.2 hrs).",
+        "Authored full BRD, FRD, BPMN 2.0 Draw.io diagrams, and 28 Agile user stories.",
+        "Delivered 100% traced RTM and 32 UAT test scenarios covering GST and fraud holds."
+      ],
+      tools: ["BRD & FRD", "BPMN 2.0", "Draw.io", "Jira Backlog", "RTM", "UAT"],
+      repo: "https://github.com/vishnu-varthan63/order-to-cash-ba-case-study",
+      live: "",
+      images: [
+        { src: "./assets/images/o2c_turnaround.png", cap: "As-Is (46.5h) vs. To-Be (30.2h) stage-by-stage cycle-time reduction (-35.1%)." }
+      ]
+    },
+    {
+      kicker: "CASE FILE 02",
+      title: "E-Commerce Revenue, Retention & Funnel BI",
+      brief: "Audited 55,000 raw order records in SQL, removed 1,013 corrupted/duplicate rows, and built a Star Schema Power BI reporting model.",
+      outcomes: [
+        "RFM analysis revealed the top 31% of customers (Champions) drive 60.3% of revenue.",
+        "Isolated category margin leakage in Electronics at 11.73% net margin.",
+        "Flagged East-region 48h delivery SLA drops at 36.5% compliance vs. 82.6% in West."
+      ],
+      tools: ["MySQL", "CTEs & Window Functions", "Power BI", "Star Schema", "DAX", "RFM & Cohorts"],
+      repo: "https://github.com/vishnu-varthan63/ecommerce-sql-powerbi-analytics",
+      live: "",
+      images: [
+        { src: "./assets/images/ecom_revenue_margin.png", cap: "Page 1: Monthly completed revenue trend and category margin leakage." },
+        { src: "./assets/images/ecom_rfm_cohort.png", cap: "Page 2: RFM customer vs. revenue concentration and cohort retention heatmap." },
+        { src: "./assets/images/ecom_funnel_sla.png", cap: "Page 3: Checkout funnel drop-offs and regional 48h delivery SLA compliance." }
+      ]
+    },
+    {
+      kicker: "CASE FILE 03",
+      title: "Automated Sales MIS & Inventory Forecasting",
+      brief: "Replaced manual weekly spreadsheet consolidation across 16,640 SKU-level rows with an automated Power Query, Excel, and Python pipeline.",
+      outcomes: [
+        "Reduced weekly MIS preparation time from 3 hours to under 10 minutes.",
+        "Quarantined 398 duplicate, missing-SKU, and outlier-price rows automatically.",
+        "ABC Pareto showed 19 Class A SKUs drive 69.9% of revenue while 38 Class C SKUs drive 10.2%."
+      ],
+      tools: ["Power Query", "Advanced Excel", "XLOOKUP", "Python (Pandas)", "ABC Pareto", "Matplotlib"],
+      repo: "https://github.com/vishnu-varthan63/sales-mis-excel-python-automation",
+      live: "",
+      images: [
+        { src: "./assets/images/mis_abc_pareto.png", cap: "ABC Inventory Classification: 19 fast-moving SKUs generate 69.9% of revenue." },
+        { src: "./assets/images/mis_seasonal_regions.png", cap: "Monthly seasonality spikes (Oct, Nov, May) and regional sales breakdown." }
+      ]
+    },
+    {
+      kicker: "CASE FILE 04",
+      title: "OmniCart Tracking & Ops Exception Wireframe",
+      brief: "Interactive dual-tab HTML wireframe prototype bridging customer self-serve order tracking with Ops exception-queue SLA triage.",
+      outcomes: [
+        "Customer portal displays 5-milestone order progress with masked guest PII.",
+        "Pre-pack cancellation cutoff automatically disables once packing completes.",
+        "Ops queue enforces mandatory 10-char audit remarks on every approve/reject action."
+      ],
+      tools: ["HTML / CSS / JS", "Wireframing", "UX Flows", "Gherkin AC", "UAT"],
+      repo: "https://github.com/vishnu-varthan63/order-to-cash-ba-case-study",
+      live: "./assets/wireframe.html",
+      iframe: "./assets/wireframe.html",
+      images: []
+    }
   ];
 
-  let current = 0;
+  let currentPage = 0;
+  let activeCaseIdx = 0;
+  let activeImgIdx = 0;
 
-  // Build pagination dots
-  titles.forEach((t, idx) => {
-    const dot = document.createElement("button");
-    dot.className = "dot" + (idx === 0 ? " active" : "");
-    dot.type = "button";
-    dot.title = t;
-    dot.addEventListener("click", () => goTo(idx));
-    dotBar.appendChild(dot);
+  // Build bottom capsule progress ticks
+  pages.forEach((p, idx) => {
+    const tick = document.createElement("button");
+    tick.type = "button";
+    tick.className = "ds-tick" + (idx === 0 ? " active" : "");
+    tick.title = p.dataset.label;
+    tick.addEventListener("click", () => goToPage(idx));
+    capsuleTicks.appendChild(tick);
   });
 
-  function goTo(target) {
-    if (target < 0 || target >= spreads.length || target === current) return;
-    const forward = target > current;
+  function goToPage(target, updateHash = true) {
+    if (target < 0 || target >= pages.length) return;
+    if (target === currentPage && pages[currentPage].classList.contains("active")) return;
 
-    spreads[current].classList.remove("active", "flip-forward", "flip-backward");
-    current = target;
-    const nextSpread = spreads[current];
-    nextSpread.classList.add("active", forward ? "flip-forward" : "flip-backward");
+    const forward = target >= currentPage;
+    pages[currentPage].classList.remove("active", "enter-next", "enter-prev");
+    currentPage = target;
 
-    tabs.forEach((t, i) => t.classList.toggle("active", i === current));
-    Array.from(dotBar.children).forEach((d, i) => d.classList.toggle("active", i === current));
+    const nextPageEl = pages[currentPage];
+    nextPageEl.classList.add("active", forward ? "enter-next" : "enter-prev");
 
-    pageLabel.textContent = `Spread 0${current + 1} of 0${spreads.length} — ${titles[current]}`;
+    contentItems.forEach((item, i) => item.classList.toggle("active", i === currentPage));
+    Array.from(capsuleTicks.children).forEach((t, i) => t.classList.toggle("active", i === currentPage));
 
-    // Always show clear Previous and Next buttons; disable only at book boundaries
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === spreads.length - 1;
-    prevBtn.textContent = current === 0 ? "← Start" : `← Previous (${titles[current - 1].split(":")[0]})`;
-    nextBtn.textContent = current === spreads.length - 1 ? "End →" : `Next →`;
+    capsuleCount.textContent = `0${currentPage + 1} / 0${pages.length}`;
+    capsuleLabel.textContent = nextPageEl.dataset.label;
+    capsulePrevBtn.disabled = currentPage === 0;
+    capsuleNextBtn.disabled = currentPage === pages.length - 1;
+
+    if (updateHash) {
+      const hash = nextPageEl.dataset.hash;
+      history.replaceState(null, "", hash === "home" ? "#home" : `#${hash}`);
+    }
+
+    contentsMenu.hidden = true;
+    contentsBtn.setAttribute("aria-expanded", "false");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  prevBtn.addEventListener("click", () => goTo(current - 1));
-  nextBtn.addEventListener("click", () => goTo(current + 1));
-  if (openDossierBtn) openDossierBtn.addEventListener("click", () => goTo(1));
+  // Case File Detail Spread
+  const casesGridView = document.getElementById("casesGridView");
+  const caseDetailView = document.getElementById("caseDetailView");
+  const caseMainImg = document.getElementById("caseMainImg");
+  const caseProtoFrame = document.getElementById("caseProtoFrame");
+  const caseThumbs = document.getElementById("caseThumbs");
+  const caseImgCaption = document.getElementById("caseImgCaption");
+  const fullScreenBtn = document.getElementById("fullScreenBtn");
 
-  tabs.forEach((t) => t.addEventListener("click", () => goTo(Number(t.dataset.page))));
-  document.querySelectorAll("[data-jump]").forEach((btn) => {
-    btn.addEventListener("click", () => goTo(Number(btn.dataset.jump)));
-  });
-
-  // Keyboard navigation
-  document.addEventListener("keydown", (e) => {
-    const lb = document.getElementById("lightbox");
-    if (lb.classList.contains("open")) {
-      if (e.key === "Escape") closeLightbox();
+  function renderCaseImage(idx) {
+    const item = casesData[activeCaseIdx];
+    activeImgIdx = idx;
+    if (item.iframe) {
+      caseMainImg.hidden = true;
+      caseProtoFrame.hidden = false;
+      caseProtoFrame.src = item.iframe;
+      caseThumbs.innerHTML = "";
+      caseImgCaption.textContent = "Interactive dual-tab wireframe prototype (click Open Prototype for full tab).";
+      fullScreenBtn.hidden = true;
       return;
     }
-    if (e.key === "ArrowRight") goTo(current + 1);
-    if (e.key === "ArrowLeft") goTo(current - 1);
-  });
 
-  // Gallery thumbnail switching
-  document.querySelectorAll(".thumb-row").forEach((row) => {
-    const type = row.dataset.gallery;
-    const imgEl = document.getElementById(type === "ecom" ? "ecomMainImg" : "misMainImg");
-    const capEl = document.getElementById(type === "ecom" ? "ecomCaption" : "misCaption");
-    const buttons = Array.from(row.querySelectorAll(".thumb-btn"));
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        imgEl.src = btn.dataset.src;
-        capEl.textContent = btn.dataset.cap;
-      });
+    fullScreenBtn.hidden = false;
+    caseProtoFrame.hidden = true;
+    caseMainImg.hidden = false;
+    caseMainImg.src = item.images[activeImgIdx].src;
+    caseImgCaption.textContent = item.images[activeImgIdx].cap;
+
+    caseThumbs.innerHTML = "";
+    item.images.forEach((im, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ds-thumb" + (i === activeImgIdx ? " is-active" : "");
+      btn.innerHTML = `<img src="${im.src}" alt="Exhibit thumbnail ${i + 1}" />`;
+      btn.addEventListener("click", () => renderCaseImage(i));
+      caseThumbs.appendChild(btn);
+    });
+  }
+
+  function openCase(idx) {
+    activeCaseIdx = idx;
+    const item = casesData[idx];
+    casesGridView.hidden = true;
+    caseDetailView.hidden = false;
+
+    document.getElementById("caseCounter").textContent = `0${idx + 1} / 0${casesData.length}`;
+    document.getElementById("caseKicker").textContent = item.kicker;
+    document.getElementById("caseTitle").textContent = item.title;
+    document.getElementById("caseBrief").textContent = item.brief;
+
+    const outList = document.getElementById("caseOutcomes");
+    outList.innerHTML = item.outcomes.map((o) => `<li>${o}</li>`).join("");
+
+    const toolsEl = document.getElementById("caseTools");
+    toolsEl.innerHTML = item.tools.map((t) => `<span>${t}</span>`).join("");
+
+    document.getElementById("caseRepoLink").href = item.repo;
+    const liveLink = document.getElementById("caseLiveLink");
+    if (item.live) {
+      liveLink.hidden = false;
+      liveLink.href = item.live;
+    } else {
+      liveLink.hidden = true;
+    }
+
+    document.getElementById("prevCaseBtn").disabled = idx === 0;
+    document.getElementById("nextCaseBtn").disabled = idx === casesData.length - 1;
+
+    renderCaseImage(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeCaseDetail() {
+    caseDetailView.hidden = true;
+    casesGridView.hidden = false;
+  }
+
+  document.querySelectorAll("[data-open-case]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openCase(Number(btn.dataset.openCase));
     });
   });
 
-  // Lightbox zoom
+  document.querySelectorAll(".ds-file-card").forEach((card) => {
+    card.addEventListener("click", () => openCase(Number(card.dataset.case)));
+  });
+
+  document.getElementById("backToGridBtn").addEventListener("click", closeCaseDetail);
+  document.getElementById("prevCaseBtn").addEventListener("click", () => {
+    if (activeCaseIdx > 0) openCase(activeCaseIdx - 1);
+  });
+  document.getElementById("nextCaseBtn").addEventListener("click", () => {
+    if (activeCaseIdx < casesData.length - 1) openCase(activeCaseIdx + 1);
+  });
+
+  // Fullscreen Lightbox
   const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxCap = document.getElementById("lightboxCap");
-  const lightboxClose = document.getElementById("lightboxClose");
+  const lbImg = document.getElementById("lbImg");
+  const lbCaption = document.getElementById("lbCaption");
+  const lbCounter = document.getElementById("lbCounter");
+  const lbThumbs = document.getElementById("lbThumbs");
+
+  function renderLightbox(idx) {
+    const imgs = casesData[activeCaseIdx].images;
+    if (!imgs.length) return;
+    activeImgIdx = (idx + imgs.length) % imgs.length;
+    lbImg.src = imgs[activeImgIdx].src;
+    lbCaption.textContent = imgs[activeImgIdx].cap;
+    lbCounter.textContent = `${activeImgIdx + 1} / ${imgs.length}`;
+    lbThumbs.innerHTML = "";
+    imgs.forEach((im, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      if (i === activeImgIdx) b.classList.add("active");
+      b.innerHTML = `<img src="${im.src}" alt="Lightbox thumbnail" />`;
+      b.addEventListener("click", () => renderLightbox(i));
+      lbThumbs.appendChild(b);
+    });
+  }
+
+  function openLightbox() {
+    if (!casesData[activeCaseIdx].images.length) return;
+    renderLightbox(activeImgIdx);
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  }
 
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
+    renderCaseImage(activeImgIdx);
   }
 
-  document.querySelectorAll(".zoomable").forEach((img) => {
-    img.addEventListener("click", () => {
-      lightboxImg.src = img.src;
-      const cap = img.parentElement.querySelector("figcaption");
-      lightboxCap.textContent = cap ? cap.textContent : img.alt;
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
-    });
-  });
-
-  lightboxClose.addEventListener("click", closeLightbox);
+  fullScreenBtn.addEventListener("click", openLightbox);
+  caseMainImg.addEventListener("click", openLightbox);
+  document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  document.getElementById("lbPrev").addEventListener("click", () => renderLightbox(activeImgIdx - 1));
+  document.getElementById("lbNext").addEventListener("click", () => renderLightbox(activeImgIdx + 1));
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
 
-  // Copy Email helper
-  const copyBtn = document.getElementById("copyEmailBtn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("vishnuvarthansenthilkumar@gmail.com");
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
-      } catch {
-        copyBtn.textContent = "vishnuvarthansenthilkumar@gmail.com";
-      }
-    });
-  }
+  // Topbar, Contents & Navigation wiring
+  document.getElementById("brandHomeBtn").addEventListener("click", () => goToPage(0));
+  document.getElementById("openDossierBtn").addEventListener("click", () => goToPage(1));
+  document.getElementById("topContactBtn").addEventListener("click", () => goToPage(6));
 
-  // Initialize state
-  prevBtn.disabled = true;
-  prevBtn.textContent = "← Start";
+  contentsBtn.addEventListener("click", () => {
+    const opening = contentsMenu.hidden;
+    contentsMenu.hidden = !opening;
+    contentsBtn.setAttribute("aria-expanded", String(opening));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".ds-contents-wrap")) {
+      contentsMenu.hidden = true;
+      contentsBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  contentItems.forEach((item) => item.addEventListener("click", () => goToPage(Number(item.dataset.page))));
+  document.querySelectorAll("[data-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeCaseDetail();
+      goToPage(Number(btn.dataset.jump));
+    });
+  });
+
+  capsulePrevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+  capsuleNextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("open")) {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") renderLightbox(activeImgIdx - 1);
+      if (e.key === "ArrowRight") renderLightbox(activeImgIdx + 1);
+      return;
+    }
+    if (e.key === "ArrowLeft") goToPage(currentPage - 1);
+    if (e.key === "ArrowRight") goToPage(currentPage + 1);
+  });
+
+  // Copy email
+  const copyBtn = document.getElementById("copyEmailBtn");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("vishnuvarthansenthilkumar@gmail.com");
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy email"; }, 1800);
+    } catch {
+      copyBtn.textContent = "vishnuvarthansenthilkumar@gmail.com";
+    }
+  });
+
+  // Deep-link hash support on load
+  const initialHash = window.location.hash.replace("#", "");
+  const matchedIdx = pages.findIndex((p) => p.dataset.hash === initialHash);
+  capsulePrevBtn.disabled = true;
+  if (matchedIdx > 0) goToPage(matchedIdx, false);
 })();
