@@ -1,7 +1,11 @@
-# Vishnuvarthan Senthilkumar — Arcana Portfolio
+# Vishnuvarthan Senthilkumar — Interactive Dossier Portfolio
 
-Live GitHub Pages portfolio showcasing Business Analysis, SQL, Power BI, Excel, and Python case studies in a midnight-violet & antique-gold Arcana design with an interactive project tarot deck.
+Interactive book-style Business & Data Analyst portfolio featuring tactile page-turn navigation (both **← Previous** and **Next →** on every spread), pastel/cream & deep-purple editorial styling, clickable case-study galleries, and direct links to all 3 live GitHub repositories.
 
-## Live URL (GitHub Pages)
-Once pushed to the `vishnu-varthan63/vishnu-varthan63.github.io` repository on GitHub, this portfolio automatically publishes at:
-**`https://vishnu-varthan63.github.io`**
+## Deploy to GitHub Pages (Free Live URL)
+1. Create a public GitHub repository named **`vishnu-varthan63.github.io`** at https://github.com/new.
+2. Push this folder:
+   ```powershell
+   git -C f:\resume\vishnu-varthan63.github.io push -u origin main
+   ```
+3. Your portfolio goes live automatically at **`https://vishnu-varthan63.github.io`**.

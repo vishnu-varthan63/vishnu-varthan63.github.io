@@ -3,244 +3,473 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vishnuvarthan Senthilkumar | Business Analyst &amp; Data Intelligence Portfolio</title>
-  <meta name="description" content="Arcana-inspired portfolio of Vishnuvarthan Senthilkumar — Business Analyst, SQL, Power BI, Python &amp; Process Optimization." />
+  <title>Vishnuvarthan Senthilkumar — Business &amp; Data Analyst Dossier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="desk-bg">
+    <!-- Top Bookmark Tabs -->
+    <nav class="bookmark-bar" aria-label="Dossier Chapters">
+      <button class="tab-pill active" data-page="0">01 Cover</button>
+      <button class="tab-pill" data-page="1">02 Profile &amp; Skills</button>
+      <button class="tab-pill" data-page="2">03 Retail O2C</button>
+      <button class="tab-pill" data-page="3">04 E-Commerce BI</button>
+      <button class="tab-pill" data-page="4">05 Sales MIS</button>
+      <button class="tab-pill" data-page="5">06 Contact</button>
+    </nav>
 
-  <!-- Celestial Background Orbits -->
-  <div class="celestial-backdrop" aria-hidden="true">
-    <div class="orbit orbit-1"></div>
-    <div class="orbit orbit-2"></div>
-    <div class="orbit orbit-3"></div>
+    <!-- Tactile Book Container -->
+    <main class="book-frame" aria-live="polite">
+      <div class="book-spine" aria-hidden="true"></div>
+
+      <!-- SPREAD 1: COVER -->
+      <section class="spread active" data-spread="0">
+        <div class="page page-left cover-left">
+          <div class="pastel-orb orb-lilac"></div>
+          <div class="pastel-orb orb-peach"></div>
+
+          <div class="dossier-stamp">DOSSIER // FILE NO. 2026-VS</div>
+          <p class="eyebrow">PORTFOLIO &amp; CASE STUDIES</p>
+          <h1 class="hero-name">Vishnuvarthan<br />Senthilkumar</h1>
+          <p class="hero-role">Business Analyst &nbsp;&bull;&nbsp; Data &amp; Business Intelligence</p>
+
+          <p class="hero-summary">
+            Analytical Computer Science undergraduate specializing in Data Science and AI.
+            Turning operational bottlenecks and raw data into structured requirements,
+            automated reporting, and clear business decisions.
+          </p>
+
+          <div class="cover-cta-row">
+            <button class="btn-primary" id="openDossierBtn">Open Dossier &rarr;</button>
+            <svg class="hand-arrow" viewBox="0 0 110 46" fill="none" aria-hidden="true">
+              <path d="M98 8 C72 6, 48 16, 16 28" stroke="#4A2574" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+              <path d="M26 19 L14 29 L28 34" stroke="#4A2574" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="hand-note">flip through the case studies</span>
+          </div>
+
+          <div class="page-folio">01 / L</div>
+        </div>
+
+        <div class="page page-right cover-right">
+          <div class="pastel-orb orb-mint"></div>
+          <div class="section-tag">TABLE OF CONTENTS</div>
+          <h2 class="spread-title">Inside This Dossier</h2>
+
+          <div class="toc-list">
+            <button class="toc-item" data-jump="1">
+              <span class="toc-num">02</span>
+              <span class="toc-text">
+                <strong>Profile, Leadership &amp; Capabilities</strong>
+                <small>VIT-AP University &bull; AIESEC &bull; SQL, Power BI, Python, Agile</small>
+              </span>
+              <span class="toc-arrow">&rarr;</span>
+            </button>
+            <button class="toc-item" data-jump="2">
+              <span class="toc-num">03</span>
+              <span class="toc-text">
+                <strong>Case Study 01: Retail Order-to-Cash Optimization</strong>
+                <small>BRD, FRD, BPMN 2.0, 28 User Stories, RTM &amp; 32 UAT Scenarios</small>
+              </span>
+              <span class="toc-arrow">&rarr;</span>
+            </button>
+            <button class="toc-item" data-jump="3">
+              <span class="toc-num">04</span>
+              <span class="toc-text">
+                <strong>Case Study 02: E-Commerce Revenue &amp; Funnel BI</strong>
+                <small>55k Raw Orders, SQL CTEs &amp; Window Functions, RFM &amp; Power BI</small>
+              </span>
+              <span class="toc-arrow">&rarr;</span>
+            </button>
+            <button class="toc-item" data-jump="4">
+              <span class="toc-num">05</span>
+              <span class="toc-text">
+                <strong>Case Study 03: Automated Sales MIS &amp; Inventory</strong>
+                <small>16.6k SKU Records, Power Query, Python Validation &amp; ABC Pareto</small>
+              </span>
+              <span class="toc-arrow">&rarr;</span>
+            </button>
+            <button class="toc-item" data-jump="5">
+              <span class="toc-num">06</span>
+              <span class="toc-text">
+                <strong>Direct Contact &amp; GitHub Index</strong>
+                <small>Email, Phone, LinkedIn &amp; Repository Links</small>
+              </span>
+              <span class="toc-arrow">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-chip pastel-lilac"><strong>-35.1%</strong><span>O2C Cycle Time</span></div>
+            <div class="kpi-chip pastel-mint"><strong>53,987</strong><span>Orders Modeled</span></div>
+            <div class="kpi-chip pastel-butter"><strong>&lt;10m</strong><span>MIS Automation</span></div>
+          </div>
+
+          <div class="page-folio">01 / R</div>
+        </div>
+      </section>
+
+      <!-- SPREAD 2: PROFILE, EDUCATION, LEADERSHIP & SKILLS -->
+      <section class="spread" data-spread="1">
+        <div class="page page-left">
+          <div class="section-tag">CHAPTER 02 // PROFILE</div>
+          <h2 class="spread-title">Background &amp; Leadership</h2>
+
+          <div class="editorial-card">
+            <span class="card-kicker">ABOUT ME</span>
+            <p>
+              I bridge business operations and analytics—translating messy stakeholder problems into
+              clean process maps, testable requirements, SQL models, and automated executive dashboards.
+            </p>
+          </div>
+
+          <div class="editorial-card">
+            <span class="card-kicker">EDUCATION</span>
+            <h3>B.Tech in Computer Science &amp; Engineering</h3>
+            <p class="sub-line">Specialization: Data Science &amp; Artificial Intelligence</p>
+            <p class="meta-line">VIT-AP University &nbsp;&bull;&nbsp; 2023 – 2027 &nbsp;&bull;&nbsp; CGPA: 7.79</p>
+          </div>
+
+          <div class="editorial-card accent-card">
+            <span class="card-kicker">LEADERSHIP</span>
+            <h3>Marketing &amp; Events Lead — AIESEC</h3>
+            <p>
+              Spearheaded marketing strategy and end-to-end execution for campus hackathons,
+              guiding cross-functional student teams across planning, outreach, and on-ground delivery.
+            </p>
+          </div>
+
+          <div class="page-folio">02 / L</div>
+        </div>
+
+        <div class="page page-right">
+          <div class="pastel-orb orb-butter"></div>
+          <div class="section-tag">CAPABILITIES MATRIX</div>
+          <h2 class="spread-title">Core Skills &amp; Toolkit</h2>
+
+          <div class="skill-group">
+            <h4>Data &amp; Programming</h4>
+            <div class="pill-wrap">
+              <span class="pill pastel-lilac">SQL</span>
+              <span class="pill pastel-lilac">Python</span>
+              <span class="pill pastel-lilac">Exploratory Data Analysis</span>
+              <span class="pill pastel-lilac">Data Cleaning</span>
+              <span class="pill pastel-lilac">Statistical Analysis</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>BI &amp; Reporting</h4>
+            <div class="pill-wrap">
+              <span class="pill pastel-mint">Power BI</span>
+              <span class="pill pastel-mint">Advanced Excel</span>
+              <span class="pill pastel-mint">Power Query</span>
+              <span class="pill pastel-mint">DAX</span>
+              <span class="pill pastel-mint">Pivot Tables</span>
+              <span class="pill pastel-mint">XLOOKUP</span>
+              <span class="pill pastel-mint">KPI Dashboards</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Business Analysis</h4>
+            <div class="pill-wrap">
+              <span class="pill pastel-peach">Requirement Elicitation</span>
+              <span class="pill pastel-peach">BRD &amp; FRD</span>
+              <span class="pill pastel-peach">User Stories</span>
+              <span class="pill pastel-peach">Process Mapping</span>
+              <span class="pill pastel-peach">Gap Analysis</span>
+              <span class="pill pastel-peach">UAT &amp; RTM</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Analytics Focus &amp; Tools</h4>
+            <div class="pill-wrap">
+              <span class="pill pastel-butter">Funnel Analysis</span>
+              <span class="pill pastel-butter">Cohort Retention</span>
+              <span class="pill pastel-butter">RFM Segmentation</span>
+              <span class="pill pastel-butter">Root Cause Analysis</span>
+              <span class="pill pastel-butter">Jira</span>
+              <span class="pill pastel-butter">Draw.io</span>
+              <span class="pill pastel-butter">Figma</span>
+              <span class="pill pastel-butter">MySQL &amp; Git</span>
+            </div>
+          </div>
+
+          <div class="page-folio">02 / R</div>
+        </div>
+      </section>
+
+      <!-- SPREAD 3: CASE STUDY 01 (O2C BA) -->
+      <section class="spread" data-spread="2">
+        <div class="page page-left">
+          <div class="section-tag">CASE STUDY 01 // BUSINESS ANALYSIS</div>
+          <h2 class="spread-title">Retail Order-to-Cash Process Optimization</h2>
+
+          <div class="case-block">
+            <h4>The Problem</h4>
+            <p>
+              OmniCart's As-Is fulfillment cycle averaged <strong>46.5 hours</strong> due to manual order checks,
+              twice-daily CSV handoffs to the warehouse, unreserved checkout stock, and four redundant approval steps.
+            </p>
+          </div>
+
+          <div class="case-block">
+            <h4>What I Delivered</h4>
+            <ul class="clean-list">
+              <li>Authored complete <strong>BRD</strong>, <strong>FRD</strong>, and <strong>As-Is / To-Be BPMN 2.0</strong> diagrams in Draw.io.</li>
+              <li>Wrote <strong>28 Jira User Stories</strong> with Given-When-Then acceptance criteria and an interactive tracking wireframe.</li>
+              <li>Built a 100% traced <strong>RTM</strong> and <strong>32 UAT test scenarios</strong> covering checkout locks, fraud holds, and GST tax splits.</li>
+            </ul>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-chip pastel-mint"><strong>-35.1%</strong><span>46.5h &rarr; 30.2h</span></div>
+            <div class="kpi-chip pastel-lilac"><strong>4 Steps</strong><span>Handoffs Cut</span></div>
+            <div class="kpi-chip pastel-peach"><strong>28 / 32</strong><span>Stories / UAT</span></div>
+          </div>
+
+          <div class="action-links">
+            <a class="btn-primary" href="https://github.com/vishnu-varthan63/order-to-cash-ba-case-study" target="_blank" rel="noopener">View GitHub Repo &nearr;</a>
+            <a class="btn-secondary" href="./assets/wireframe.html" target="_blank" rel="noopener">Interactive Wireframe &nearr;</a>
+          </div>
+
+          <div class="page-folio">03 / L</div>
+        </div>
+
+        <div class="page page-right">
+          <div class="section-tag">EXHIBIT GALLERY // CASE 01</div>
+          <h3 class="gallery-heading">Cycle-Time Impact Visual</h3>
+          <p class="gallery-caption">Click the visual below to inspect full-screen details.</p>
+
+          <figure class="gallery-stage">
+            <img src="./assets/images/o2c_turnaround.png" alt="OmniCart Order-to-Cash As-Is vs To-Be Turnaround Chart" class="zoomable" />
+            <figcaption>As-Is (46.5 hrs) vs. To-Be (30.2 hrs) stage-by-stage cycle-time reduction (-35.1%).</figcaption>
+          </figure>
+
+          <div class="deliverable-strip">
+            <span>BRD &amp; FRD</span>
+            <span>BPMN 2.0 XML</span>
+            <span>Jira CSV</span>
+            <span>RTM &amp; UAT</span>
+            <span>HTML Prototype</span>
+          </div>
+
+          <div class="page-folio">03 / R</div>
+        </div>
+      </section>
+
+      <!-- SPREAD 4: CASE STUDY 02 (SQL & POWER BI) -->
+      <section class="spread" data-spread="3">
+        <div class="page page-left">
+          <div class="section-tag">CASE STUDY 02 // SQL &amp; POWER BI</div>
+          <h2 class="spread-title">E-Commerce Revenue, Retention &amp; Funnel BI</h2>
+
+          <div class="case-block">
+            <h4>The Problem</h4>
+            <p>
+              Flat monthly revenue, heavy promotional discounting, and rising delivery complaints required a single
+              source of truth across <strong>55,000 raw order records</strong>.
+            </p>
+          </div>
+
+          <div class="case-block">
+            <h4>SQL &amp; BI Execution</h4>
+            <ul class="clean-list">
+              <li>Audited and deduplicated raw records in SQL using window functions, retaining <strong>53,987 clean orders</strong>.</li>
+              <li>Modeled a <strong>Star Schema</strong> in Power BI with DAX measures for MRR, AOV, net margin, churn, and SLA compliance.</li>
+              <li>Ran SQL <strong>RFM segmentation</strong> and <strong>Cohort Retention</strong> queries to isolate revenue drivers and churn risk.</li>
+            </ul>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-chip pastel-lilac"><strong>60.3%</strong><span>Rev from Top 31%</span></div>
+            <div class="kpi-chip pastel-peach"><strong>11.7%</strong><span>Electronics Margin</span></div>
+            <div class="kpi-chip pastel-butter"><strong>36.5%</strong><span>East 48h SLA</span></div>
+          </div>
+
+          <div class="action-links">
+            <a class="btn-primary" href="https://github.com/vishnu-varthan63/ecommerce-sql-powerbi-analytics" target="_blank" rel="noopener">View GitHub Repo &nearr;</a>
+          </div>
+
+          <div class="page-folio">04 / L</div>
+        </div>
+
+        <div class="page page-right">
+          <div class="section-tag">EXHIBIT GALLERY // 3 SPREADS</div>
+          <h3 class="gallery-heading">Dashboard Spreads</h3>
+          <p class="gallery-caption">Select a spread thumbnail or click the image to zoom.</p>
+
+          <figure class="gallery-stage">
+            <img id="ecomMainImg" src="./assets/images/ecom_revenue_margin.png" alt="E-Commerce Executive Dashboard Spread" class="zoomable" />
+            <figcaption id="ecomCaption">Page 1: Monthly Completed Revenue Trend &amp; Category Margin Leakage.</figcaption>
+          </figure>
+
+          <div class="thumb-row" data-gallery="ecom">
+            <button class="thumb-btn active" data-src="./assets/images/ecom_revenue_margin.png" data-cap="Page 1: Monthly Completed Revenue Trend & Category Margin Leakage.">Revenue &amp; Margin</button>
+            <button class="thumb-btn" data-src="./assets/images/ecom_rfm_cohort.png" data-cap="Page 2: RFM Revenue Concentration (60.3% Champions) & Cohort Retention.">RFM &amp; Cohorts</button>
+            <button class="thumb-btn" data-src="./assets/images/ecom_funnel_sla.png" data-cap="Page 3: Order Funnel Drop-Offs & Regional 48h Delivery SLA Compliance.">Funnel &amp; SLA</button>
+          </div>
+
+          <div class="page-folio">04 / R</div>
+        </div>
+      </section>
+
+      <!-- SPREAD 5: CASE STUDY 03 (EXCEL & PYTHON MIS) -->
+      <section class="spread" data-spread="4">
+        <div class="page page-left">
+          <div class="section-tag">CASE STUDY 03 // EXCEL &amp; PYTHON</div>
+          <h2 class="spread-title">Automated Sales MIS &amp; Inventory Forecasting</h2>
+
+          <div class="case-block">
+            <h4>The Problem</h4>
+            <p>
+              Manual weekly MIS consolidation across <strong>16,640 SKU-level rows</strong> took ~3 hours per cycle
+              and routinely let duplicate transactions, missing SKUs, and pricing errors slip into leadership decks.
+            </p>
+          </div>
+
+          <div class="case-block">
+            <h4>Automation &amp; Inventory Insights</h4>
+            <ul class="clean-list">
+              <li>Built a <strong>Power Query + Excel formula</strong> MIS workbook alongside Python validation checks, cutting prep to <strong>under 10 minutes</strong>.</li>
+              <li>Quarantined <strong>398 corrupted records</strong> into an automated audit tab prior to KPI aggregation.</li>
+              <li>Executed <strong>ABC Inventory Pareto</strong> analysis: 19 Class A SKUs generate <strong>69.9%</strong> of revenue while 38 slow-moving Class C SKUs generate 10.2%.</li>
+            </ul>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-chip pastel-mint"><strong>3h &rarr; 10m</strong><span>Report Prep Time</span></div>
+            <div class="kpi-chip pastel-lilac"><strong>69.9%</strong><span>Class A Pareto</span></div>
+            <div class="kpi-chip pastel-peach"><strong>398</strong><span>Anomalies Caught</span></div>
+          </div>
+
+          <div class="action-links">
+            <a class="btn-primary" href="https://github.com/vishnu-varthan63/sales-mis-excel-python-automation" target="_blank" rel="noopener">View GitHub Repo &nearr;</a>
+          </div>
+
+          <div class="page-folio">05 / L</div>
+        </div>
+
+        <div class="page page-right">
+          <div class="section-tag">EXHIBIT GALLERY // 2 SPREADS</div>
+          <h3 class="gallery-heading">ABC Pareto &amp; Seasonality</h3>
+          <p class="gallery-caption">Select a chart thumbnail or click the image to zoom.</p>
+
+          <figure class="gallery-stage">
+            <img id="misMainImg" src="./assets/images/mis_abc_pareto.png" alt="ABC Inventory Classification Pareto" class="zoomable" />
+            <figcaption id="misCaption">ABC Inventory Classification: 19 Fast-Moving SKUs generate 69.9% of annual revenue.</figcaption>
+          </figure>
+
+          <div class="thumb-row" data-gallery="mis">
+            <button class="thumb-btn active" data-src="./assets/images/mis_abc_pareto.png" data-cap="ABC Inventory Classification: 19 Fast-Moving SKUs generate 69.9% of annual revenue.">ABC Pareto</button>
+            <button class="thumb-btn" data-src="./assets/images/mis_seasonal_regions.png" data-cap="Monthly Seasonality Peaks (Oct/Nov & May) and Regional Sales Breakdown.">Seasonality &amp; Regions</button>
+          </div>
+
+          <div class="page-folio">05 / R</div>
+        </div>
+      </section>
+
+      <!-- SPREAD 6: CONTACT & REPOS -->
+      <section class="spread" data-spread="5">
+        <div class="page page-left">
+          <div class="pastel-orb orb-lilac"></div>
+          <div class="section-tag">CHAPTER 06 // CONNECT</div>
+          <h2 class="spread-title">Let's Work Together</h2>
+          <p class="hero-summary">
+            Open to <strong>Business Analyst</strong>, <strong>Data Analyst</strong>, and
+            <strong>Product/BI Analytics</strong> internships and full-time entry-level opportunities.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <span>Email</span>
+              <div>
+                <a href="mailto:vishnuvarthansenthilkumar@gmail.com">vishnuvarthansenthilkumar@gmail.com</a>
+                <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span>Phone</span>
+              <a href="tel:+919345263385">+91 9345263385</a>
+            </div>
+            <div class="contact-row">
+              <span>Location</span>
+              <strong>Tamil Nadu, India</strong>
+            </div>
+            <div class="contact-row">
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/vishnu-varthan-4315b442a" target="_blank" rel="noopener">linkedin.com/in/vishnu-varthan-4315b442a &nearr;</a>
+            </div>
+            <div class="contact-row">
+              <span>GitHub</span>
+              <a href="https://github.com/vishnu-varthan63" target="_blank" rel="noopener">github.com/vishnu-varthan63 &nearr;</a>
+            </div>
+          </div>
+
+          <div class="page-folio">06 / L</div>
+        </div>
+
+        <div class="page page-right">
+          <div class="pastel-orb orb-mint"></div>
+          <div class="section-tag">REPOSITORY INDEX</div>
+          <h2 class="spread-title">All Portfolio Repositories</h2>
+
+          <div class="repo-cards">
+            <a class="repo-card" href="https://github.com/vishnu-varthan63/order-to-cash-ba-case-study" target="_blank" rel="noopener">
+              <span class="repo-badge pastel-peach">BA &amp; Agile</span>
+              <strong>order-to-cash-ba-case-study &nearr;</strong>
+              <small>BRD, FRD, BPMN 2.0, 28 User Stories, RTM &amp; 32 UAT Scenarios</small>
+            </a>
+            <a class="repo-card" href="https://github.com/vishnu-varthan63/ecommerce-sql-powerbi-analytics" target="_blank" rel="noopener">
+              <span class="repo-badge pastel-lilac">SQL &amp; Power BI</span>
+              <strong>ecommerce-sql-powerbi-analytics &nearr;</strong>
+              <small>55k Records, Star Schema, DAX, RFM &amp; Cohort Retention</small>
+            </a>
+            <a class="repo-card" href="https://github.com/vishnu-varthan63/sales-mis-excel-python-automation" target="_blank" rel="noopener">
+              <span class="repo-badge pastel-mint">Excel &amp; Python</span>
+              <strong>sales-mis-excel-python-automation &nearr;</strong>
+              <small>16.6k SKU MIS, Power Query, Data Audit &amp; ABC Inventory Pareto</small>
+            </a>
+          </div>
+
+          <div class="end-note">
+            <svg class="hand-arrow-flip" viewBox="0 0 90 36" fill="none" aria-hidden="true">
+              <path d="M80 26 C55 28, 30 22, 12 10" stroke="#4A2574" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+              <path d="M22 8 L10 9 L14 21" stroke="#4A2574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Use <strong>&larr; Previous</strong> below to flip back or jump to Cover anytime.</span>
+          </div>
+
+          <div class="page-folio">06 / R</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tactile Book Page Navigation Bar (BOTH Previous & Next on every spread!) -->
+    <footer class="book-nav" aria-label="Page Turning Controls">
+      <button class="nav-btn" id="prevBtn" type="button">&larr; Previous</button>
+
+      <div class="page-status">
+        <span id="pageLabel">Spread 01 of 06 &mdash; Cover</span>
+        <div class="dots" id="dotBar" aria-hidden="true"></div>
+      </div>
+
+      <button class="nav-btn nav-next" id="nextBtn" type="button">Next &rarr;</button>
+    </footer>
   </div>
 
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <a href="#hero" class="brand">
-      <span class="brand-sigil">✦</span>
-      <span>VISHNUVARTHAN</span>
-    </a>
-    <nav class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#journey">Journey</a>
-      <a href="#contact" class="nav-cta">Connect</a>
-    </nav>
-  </header>
+  <!-- Full-Screen Lightbox for Case Study Charts -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image preview">&times;</button>
+    <img id="lightboxImg" src="" alt="Expanded chart preview" />
+    <p id="lightboxCap"></p>
+  </div>
 
-  <main>
-    <!-- Hero Section -->
-    <section id="hero" class="hero section">
-      <div class="hero-crest" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="84" height="84">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
-          <circle cx="60" cy="60" r="36" fill="none" stroke="rgba(212,175,55,0.7)" stroke-width="1.2"/>
-          <polygon points="60,12 69,48 105,60 69,72 60,108 51,72 15,60 51,48" fill="none" stroke="#d4af37" stroke-width="1.4"/>
-          <circle cx="60" cy="60" r="6" fill="#d4af37"/>
-        </svg>
-      </div>
-      <p class="eyebrow">BUSINESS ANALYST &bull; DATA &amp; BUSINESS INTELLIGENCE</p>
-      <h1 class="hero-title">Vishnuvarthan Senthilkumar</h1>
-      <p class="hero-subtitle">
-        Turning operational bottlenecks and raw datasets into clear functional specifications,
-        automated KPI systems, and data-backed business decisions.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-gold">Draw Project Cards</a>
-        <a href="https://github.com/vishnu-varthan63" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Profile</a>
-        <a href="https://www.linkedin.com/in/vishnu-varthan-4315b442a" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-      </div>
-      <div class="hero-metrics">
-        <div class="metric-pill"><span class="metric-num">-35%</span><span class="metric-label">O2C Cycle Time</span></div>
-        <div class="metric-pill"><span class="metric-num">55K+</span><span class="metric-label">SQL Orders Audited</span></div>
-        <div class="metric-pill"><span class="metric-num">16.6K+</span><span class="metric-label">MIS Rows Automated</span></div>
-      </div>
-    </section>
-
-    <!-- Projects: Interactive Tarot Fan -->
-    <section id="projects" class="section">
-      <div class="section-head">
-        <span class="section-kicker">THE MAJOR ARCANA OF WORK</span>
-        <h2 class="section-title">Featured Case Studies &amp; Analytics</h2>
-        <p class="section-desc">Select any card from the deck to inspect the business problem, verified impact, and live GitHub repository.</p>
-      </div>
-
-      <div class="tarot-deck" role="tablist" aria-label="Project Tarot Deck">
-        <!-- Card I -->
-        <button class="tarot-card active" data-project="0" role="tab" aria-selected="true">
-          <div class="card-inner-border">
-            <div class="card-top">
-              <span class="roman">I</span>
-              <span class="card-tag">BA &amp; AGILE</span>
-            </div>
-            <div class="card-emblem">
-              <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
-                <rect x="14" y="14" width="52" height="52" rx="6" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-                <path d="M26 30 H54 M26 42 H48 M26 54 H42" stroke="#f3dc94" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="54" cy="54" r="6" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-              </svg>
-            </div>
-            <div class="card-body-copy">
-              <h3>The Architect</h3>
-              <p class="card-proj-name">Retail Order-to-Cash Process Optimization</p>
-            </div>
-            <div class="card-foot">-35.1% Cycle Time &bull; 28 Stories</div>
-          </div>
-        </button>
-
-        <!-- Card II -->
-        <button class="tarot-card" data-project="1" role="tab" aria-selected="false">
-          <div class="card-inner-border">
-            <div class="card-top">
-              <span class="roman">II</span>
-              <span class="card-tag">SQL &amp; POWER BI</span>
-            </div>
-            <div class="card-emblem">
-              <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
-                <circle cx="40" cy="40" r="26" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-                <path d="M24 48 L34 38 L43 44 L56 28" fill="none" stroke="#f3dc94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="56" cy="28" r="3" fill="#d4af37"/>
-              </svg>
-            </div>
-            <div class="card-body-copy">
-              <h3>The Oracle</h3>
-              <p class="card-proj-name">E-Commerce Revenue, Retention &amp; Funnel</p>
-            </div>
-            <div class="card-foot">53,987 Orders &bull; 60.3% RFM Share</div>
-          </div>
-        </button>
-
-        <!-- Card III -->
-        <button class="tarot-card" data-project="2" role="tab" aria-selected="false">
-          <div class="card-inner-border">
-            <div class="card-top">
-              <span class="roman">III</span>
-              <span class="card-tag">EXCEL &amp; PYTHON</span>
-            </div>
-            <div class="card-emblem">
-              <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
-                <polygon points="40,14 66,58 14,58" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-                <rect x="33" y="34" width="14" height="18" fill="none" stroke="#f3dc94" stroke-width="1.6"/>
-                <circle cx="40" cy="26" r="2.5" fill="#d4af37"/>
-              </svg>
-            </div>
-            <div class="card-body-copy">
-              <h3>The Alchemist</h3>
-              <p class="card-proj-name">Automated Sales MIS &amp; Inventory Forecasting</p>
-            </div>
-            <div class="card-foot">3h &rarr; &lt;10m &bull; ABC Pareto</div>
-          </div>
-        </button>
-      </div>
-
-      <!-- Active Reading Panel -->
-      <article id="readingPanel" class="reading-panel" aria-live="polite">
-        <div class="reading-header">
-          <div>
-            <span id="rpArcana" class="rp-arcana">ARCANA I &bull; BA &amp; AGILE</span>
-            <h3 id="rpTitle" class="rp-title">Retail Order-to-Cash Process Optimization</h3>
-            <p id="rpSubtitle" class="rp-subtitle">Process Improvement, Documentation &amp; Agile Delivery</p>
-          </div>
-          <a id="rpLink" href="https://github.com/vishnu-varthan63/order-to-cash-ba-case-study" target="_blank" rel="noopener" class="btn btn-gold">
-            View on GitHub &rarr;
-          </a>
-        </div>
-
-        <div id="rpStats" class="rp-stats"></div>
-        <ul id="rpBullets" class="rp-bullets"></ul>
-        <div id="rpStack" class="rp-stack"></div>
-      </article>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-      <div class="section-head">
-        <span class="section-kicker">CONSTELLATION OF CRAFT</span>
-        <h2 class="section-title">Skills &amp; Analytical Arsenal</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h4>Data &amp; Programming</h4>
-          <div class="chip-wrap">
-            <span>SQL</span><span>Python</span><span>Exploratory Data Analysis</span><span>Data Cleaning</span><span>Statistical Analysis</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h4>BI &amp; Reporting</h4>
-          <div class="chip-wrap">
-            <span>Power BI</span><span>Advanced Excel</span><span>Power Query</span><span>DAX</span><span>Pivot Tables</span><span>XLOOKUP</span><span>KPI Dashboards</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h4>Business Analysis</h4>
-          <div class="chip-wrap">
-            <span>Requirement Elicitation</span><span>BRD</span><span>FRD</span><span>User Stories</span><span>Process Mapping</span><span>Gap Analysis</span><span>UAT</span><span>RTM</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h4>Analytics Focus</h4>
-          <div class="chip-wrap">
-            <span>Funnel Analysis</span><span>Cohort Retention</span><span>RFM Segmentation</span><span>Root Cause Analysis</span><span>Inventory Optimization</span>
-          </div>
-        </div>
-        <div class="skill-card skill-card-wide">
-          <h4>Tools &amp; Collaboration</h4>
-          <div class="chip-wrap">
-            <span>Jira</span><span>Draw.io</span><span>Figma</span><span>MySQL</span><span>Git</span><span>GitHub</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Leadership -->
-    <section id="journey" class="section">
-      <div class="section-head">
-        <span class="section-kicker">FOUNDATION &amp; LEADERSHIP</span>
-        <h2 class="section-title">Education &amp; Campus Leadership</h2>
-      </div>
-      <div class="journey-grid">
-        <div class="journey-card">
-          <div class="journey-meta">2023 &ndash; 2027 &bull; CGPA: 7.79</div>
-          <h3>B.Tech in Computer Science &amp; Engineering</h3>
-          <p class="journey-sub">Data Science &amp; Artificial Intelligence &mdash; VIT-AP University</p>
-          <p class="journey-desc">Coursework anchored in Database Management Systems, Data Mining, Probability &amp; Statistics, Software Engineering, and Python Programming.</p>
-        </div>
-        <div class="journey-card">
-          <div class="journey-meta">LEADERSHIP &bull; CROSS-FUNCTIONAL</div>
-          <h3>Marketing &amp; Events Lead &mdash; AIESEC</h3>
-          <p class="journey-sub">Hackathons, Outreach &amp; Team Mentoring</p>
-          <p class="journey-desc">Spearheaded marketing strategy and end-to-end execution for campus hackathons, guiding cross-functional student teams across planning, outreach, and on-ground delivery.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-      <div class="contact-box">
-        <span class="section-kicker">OPEN TO OPPORTUNITIES</span>
-        <h2 class="section-title">Let&rsquo;s Connect</h2>
-        <p class="section-desc">Tamil Nadu, India &bull; Seeking Business Analyst &amp; Data Analyst roles</p>
-        <div class="contact-links">
-          <a href="mailto:vishnuvarthansenthilkumar@gmail.com" class="btn btn-gold">vishnuvarthansenthilkumar@gmail.com</a>
-          <button id="copyEmailBtn" class="btn btn-ghost" type="button">Copy Email</button>
-          <a href="tel:+919345263385" class="btn btn-ghost">+91 9345263385</a>
-          <a href="https://www.linkedin.com/in/vishnu-varthan-4315b442a" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-          <a href="https://github.com/vishnu-varthan63" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>&copy; 2026 Vishnuvarthan Senthilkumar &bull; Arcana Portfolio Edition</span>
-  </footer>
-
-  <script src="script.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
