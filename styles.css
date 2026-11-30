@@ -468,7 +468,7 @@ body {
 /* ==================== 01 COVER LAYOUT ==================== */
 .ds-cover-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: 36px;
 }
@@ -554,18 +554,23 @@ body {
   color: var(--ds-on-primary);
 }
 
+.ds-doodle {
+  z-index: 3;
+  pointer-events: none;
+}
+
 .ds-curl-arrow {
   position: absolute;
-  width: 112px;
-  top: 10px;
-  left: 4px;
+  width: 96px;
+  top: -8px;
+  left: -14px;
 }
 
 .ds-ink-blob {
   position: absolute;
-  width: 86px;
-  bottom: 10px;
-  left: 20px;
+  width: 78px;
+  bottom: -6px;
+  left: 0px;
 }
 
 /* ==================== 02 PREFACE ==================== */
