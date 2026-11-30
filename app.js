@@ -250,6 +250,7 @@
   }
 
   function closeLightbox() {
+    fullScreenBtn.focus();
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     renderCaseImage(activeImgIdx);

@@ -223,7 +223,7 @@ body {
   flex: 1;
   width: 100%;
   max-width: 1200px;
-  margin: 4px auto 24px;
+  margin: 4px auto 72px;
   padding: 0 clamp(14px, 3vw, 32px);
 }
 
@@ -736,7 +736,7 @@ body {
 }
 
 .ds-file-thumb {
-  height: 185px;
+  height: 155px;
   border-radius: 10px;
   overflow: hidden;
   background: #fff;
