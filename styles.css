@@ -526,24 +526,23 @@ body {
   min-height: 360px;
 }
 
-.ds-monogram-badge {
-  width: clamp(200px, 24vw, 270px);
-  height: clamp(200px, 24vw, 270px);
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #6d3cc7 0%, var(--ds-primary) 65%, #2f1461 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 26px 50px -22px rgba(74, 35, 144, 0.55);
+.ds-editorial-portrait {
+  width: clamp(230px, 25vw, 300px);
+  aspect-ratio: 3 / 4;
+  border-radius: 26px;
+  background: var(--ds-sheet);
   border: 6px solid var(--ds-sheet);
+  box-shadow: 0 28px 56px -22px rgba(41, 20, 74, 0.38);
   overflow: hidden;
+  position: relative;
+  z-index: 2;
 }
 
-.ds-portrait-badge img {
+.ds-editorial-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 15%;
   display: block;
 }
 
