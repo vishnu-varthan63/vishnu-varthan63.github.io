@@ -536,6 +536,15 @@ body {
   justify-content: center;
   box-shadow: 0 26px 50px -22px rgba(74, 35, 144, 0.55);
   border: 6px solid var(--ds-sheet);
+  overflow: hidden;
+}
+
+.ds-portrait-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .ds-monogram-badge span {
