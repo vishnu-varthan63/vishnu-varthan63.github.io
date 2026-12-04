@@ -136,16 +136,16 @@
               <div class="ds-preface-stats">
                 <div class="ds-stat-circles">
                   <div class="ds-stat-circle stat-pastel">
-                    <strong>119</strong>
-                    <span>Test cases &amp; assertions</span>
+                    <strong>100</strong>
+                    <span>Automated pytest assertions</span>
                   </div>
                   <div class="ds-stat-circle stat-solid">
-                    <strong>1,411</strong>
-                    <span>Data &amp; logic defects caught</span>
+                    <strong>1,431</strong>
+                    <span>Data &amp; logic bugs caught</span>
                   </div>
                   <div class="ds-stat-circle stat-dotted">
-                    <strong>100%</strong>
-                    <span>RTM coverage across specs</span>
+                    <strong>5 CI</strong>
+                    <span>GitHub Actions test pipelines</span>
                   </div>
                 </div>
 
@@ -259,11 +259,11 @@
                   <div class="ds-file-tab">01</div>
                   <div class="ds-file-body">
                     <div class="ds-file-thumb">
-                      <img src="./assets/images/qa_o2c_test_coverage.png" alt="O2C Test Coverage and Defect Severity Chart" />
+                      <img src="./assets/images/shipping_qa_coverage.png" alt="Shipping and Container Tracking QA Chart" />
                     </div>
-                    <p class="ds-file-meta">45 Test Cases &middot; STLC, RTM &amp; Jira Bug Log</p>
-                    <h3>E-Commerce O2C Manual &amp; UAT QA Suite</h3>
-                    <p>Executed 45 positive, negative, and boundary test cases across checkout, fraud holds, and GST splits; logged 12 defects.</p>
+                    <p class="ds-file-meta">22 Pytest &middot; Exploratory &amp; GitHub CI</p>
+                    <h3>Shipping &amp; Container Tracking QA Suite</h3>
+                    <p>Exploratory bug hunt (8 maritime defects) + 22 pytest checks for ISO container IDs, UTC ETAs &amp; EDI webhooks.</p>
                     <button class="ds-open-file" data-open-case="0" type="button">Open case file &rarr;</button>
                   </div>
                 </article>
@@ -272,11 +272,11 @@
                   <div class="ds-file-tab">02</div>
                   <div class="ds-file-body">
                     <div class="ds-file-thumb">
-                      <img src="./assets/images/qa_api_sql_validation.png" alt="API Contract and SQL Database Validation Chart" />
+                      <img src="./assets/images/ui_e2e_summary.png" alt="Playwright UI E2E Summary Chart" />
                     </div>
-                    <p class="ds-file-meta">36 API Checks &middot; SQLite/MySQL Validation</p>
-                    <h3>REST API &amp; SQL Database Validation Suite</h3>
-                    <p>Automated REST API status and schema checks alongside SQL queries catching 1,013 duplicate and null DB defects.</p>
+                    <p class="ds-file-meta">Playwright E2E &middot; HTML Report &amp; CI</p>
+                    <h3>Playwright Browser UI E2E Automation</h3>
+                    <p>Automated headless Chromium tests across desktop and 375px mobile views with self-contained HTML reports.</p>
                     <button class="ds-open-file" data-open-case="1" type="button">Open case file &rarr;</button>
                   </div>
                 </article>
@@ -285,17 +285,43 @@
                   <div class="ds-file-tab">03</div>
                   <div class="ds-file-body">
                     <div class="ds-file-thumb">
-                      <img src="./assets/images/qa_regression_pipeline.png" alt="Automated Pytest Regression Suite Chart" />
+                      <img src="./assets/images/qa_o2c_test_coverage.png" alt="O2C Test Coverage and Defect Severity Chart" />
                     </div>
-                    <p class="ds-file-meta">38 Pytest Checks &middot; Regression Automation</p>
-                    <h3>Sales MIS Regression Automation Suite</h3>
-                    <p>Built 38 automated pytest checks across 16,640 SKU rows catching 398 duplicate, missing-SKU, and outlier-price bugs.</p>
+                    <p class="ds-file-meta">41 Pytest + 27 CSV &middot; STLC &amp; Jira Log</p>
+                    <h3>E-Commerce O2C Manual &amp; Automated QA</h3>
+                    <p>Executed functional, negative, and boundary test cases across checkout, fraud holds &amp; GST splits; logged 12 bugs.</p>
                     <button class="ds-open-file" data-open-case="2" type="button">Open case file &rarr;</button>
                   </div>
                 </article>
 
                 <article class="ds-file-card" data-case="3">
                   <div class="ds-file-tab">04</div>
+                  <div class="ds-file-body">
+                    <div class="ds-file-thumb">
+                      <img src="./assets/images/qa_api_sql_validation.png" alt="API Contract and SQL Database Validation Chart" />
+                    </div>
+                    <p class="ds-file-meta">22 Pytest &middot; REST API &amp; SQL Audit</p>
+                    <h3>REST API &amp; SQL Database Validation</h3>
+                    <p>Automated REST API status/idempotency tests plus SQL checks catching 1,013 duplicate and null DB defects.</p>
+                    <button class="ds-open-file" data-open-case="3" type="button">Open case file &rarr;</button>
+                  </div>
+                </article>
+
+                <article class="ds-file-card" data-case="4">
+                  <div class="ds-file-tab">05</div>
+                  <div class="ds-file-body">
+                    <div class="ds-file-thumb">
+                      <img src="./assets/images/qa_regression_pipeline.png" alt="Automated Pytest Regression Suite Chart" />
+                    </div>
+                    <p class="ds-file-meta">8 Regression Specs &middot; 16.6k Rows &amp; CI</p>
+                    <h3>Sales MIS Regression Automation</h3>
+                    <p>Automated pytest regression suite across 16,640 SKU rows quarantining 398 duplicate and outlier-price bugs.</p>
+                    <button class="ds-open-file" data-open-case="4" type="button">Open case file &rarr;</button>
+                  </div>
+                </article>
+
+                <article class="ds-file-card" data-case="5">
+                  <div class="ds-file-tab">06</div>
                   <div class="ds-file-body">
                     <div class="ds-file-thumb ds-thumb-proto">
                       <div class="proto-preview">
@@ -304,10 +330,10 @@
                         <small>Boundary Tests &bull; Cutoff Validation &bull; Audit Guard</small>
                       </div>
                     </div>
-                    <p class="ds-file-meta">UI Functional Target &middot; Manual &amp; Edge Cases</p>
+                    <p class="ds-file-meta">HTML Test Target &middot; Manual &amp; Edge Cases</p>
                     <h3>OmniCart UI Functional Test Target</h3>
-                    <p>Interactive two-tab web target used to validate pre-pack cancellation cutoffs and mandatory 10-char remark rules.</p>
-                    <button class="ds-open-file" data-open-case="3" type="button">Open case file &rarr;</button>
+                    <p>Interactive two-tab web target used to validate pre-pack cancellation cutoffs and mandatory 10-char remarks.</p>
+                    <button class="ds-open-file" data-open-case="5" type="button">Open case file &rarr;</button>
                   </div>
                 </article>
               </div>

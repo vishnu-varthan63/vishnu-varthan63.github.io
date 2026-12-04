@@ -12,54 +12,86 @@
   const casesData = [
     {
       kicker: "CASE FILE 01",
-      title: "E-Commerce O2C Manual & UAT QA Suite",
-      brief: "Built a complete STLC testing suite for OmniCart's Order-to-Cash platform covering checkout inventory locks, rule-engine fraud holds, WMS webhook retries, and GST tax splits.",
+      title: "Shipping & Container Tracking QA Suite",
+      brief: "Session-based exploratory testing and automated pytest suite for an ocean cargo tracking portal covering ISO container IDs, Bill of Lading validation, UTC ETAs, and EDI webhooks.",
       outcomes: [
-        "Authored 45 functional, negative, and boundary value test cases linked 100% in an RTM.",
-        "Logged 12 reproducible defects (3 P1 blockers, 5 P2 majors, 4 P3 minors) and verified fixes via retesting.",
-        "Validated intrastate CGST/SGST vs. interstate IGST splits and pre-pack cancellation cutoff rules."
+        "Logged 8 maritime exploratory defects (2 P1 blockers, 4 P2 majors, 2 P3 minors) including out-of-order EDI state reversals and negative timezone transit hours.",
+        "Automated 22 pytest boundary and state-machine checks covering 5.0-day demurrage SLA boundaries and duplicate webhook idempotency.",
+        "Configured GitHub Actions CI to run all 22 checks automatically on every commit."
       ],
-      tools: ["STLC", "Test Cases", "Boundary Value", "RTM", "Defect Triage", "Jira CSV"],
-      repo: "https://github.com/vishnu-varthan63/ecommerce-o2c-qa-testing-suite",
+      tools: ["Exploratory Testing", "Maritime Domain", "Pytest", "Boundary Value", "GitHub Actions CI"],
+      repo: "https://github.com/vishnu-varthan63/shipping-container-tracking-qa-suite",
       live: "",
       images: [
-        { src: "./assets/images/qa_o2c_test_coverage.png", cap: "45 executed test cases across 5 modules and 12 defects triaged by severity (P1–P3)." }
+        { src: "./assets/images/shipping_qa_coverage.png", cap: "22/22 passed pytest checks and 8 exploratory ocean-shipping bugs logged." }
       ]
     },
     {
       kicker: "CASE FILE 02",
-      title: "REST API & SQL Database Validation Suite",
-      brief: "Created an automated backend QA framework running REST API contract assertions alongside SQL database integrity audits across 55,000 order records.",
+      title: "Playwright Browser UI E2E Automation",
+      brief: "Headless Chromium/Chrome end-to-end UI test suite verifying interactive web workflows, boundary alert dialogs, mobile responsiveness, and HTML test execution reports.",
       outcomes: [
-        "Verified 36 REST API assertions covering 200/201 happy paths, 400 bad inputs, 404 lookups, and 409 idempotent retries.",
-        "Audited 55,000 SQL rows to catch 800 duplicate order IDs, 120 null customer keys, and 93 invalid negative quantities.",
-        "Verified zero orphan foreign keys across fact_orders, dim_customers, and dim_products."
+        "Automated 7 real browser E2E flows testing masked PII, pack cutoff rules, GST invoice button enablement, and 9 vs. 10-char remark validation.",
+        "Verified mobile 375x812 responsive rendering with zero horizontal overflow.",
+        "Generated self-contained pytest-html execution reports automatically inside GitHub Actions CI."
       ],
-      tools: ["Python", "Pytest", "REST API Testing", "SQLite / MySQL", "JSON Schema", "Negative Testing"],
-      repo: "https://github.com/vishnu-varthan63/api-and-sql-data-validation-qa",
+      tools: ["Playwright", "Headless Chromium", "Pytest-HTML", "UI E2E", "GitHub Actions CI"],
+      repo: "https://github.com/vishnu-varthan63/playwright-ui-e2e-automation-qa",
       live: "",
       images: [
-        { src: "./assets/images/qa_api_sql_validation.png", cap: "SQL database audit (1,013 integrity defects caught) and 36 passed REST API contract checks." }
+        { src: "./assets/images/ui_e2e_summary.png", cap: "7/7 Playwright browser UI E2E flows passing across desktop and 375px mobile viewports." }
       ]
     },
     {
       kicker: "CASE FILE 03",
-      title: "Sales MIS Regression Automation Suite",
-      brief: "Built a 38-test automated pytest regression suite verifying Excel Power Query transformations, data-quality quarantine rules, and ABC Pareto inventory formulas.",
+      title: "E-Commerce O2C Manual & Automated QA",
+      brief: "Built a complete STLC testing suite for OmniCart's Order-to-Cash platform covering checkout inventory locks, rule-engine fraud holds, and GST tax splits.",
       outcomes: [
-        "Passed 38/38 automated pytest regression checks covering schema, duplicate guards, price boundaries, and formula math.",
-        "Quarantined 398 corrupted rows out of 16,640 SKU records (240 duplicates, 95 missing SKUs, 63 price anomalies).",
-        "Reduced manual weekly QA verification from hours of spot-checking to an instant repeatable test run."
+        "Authored 27 documented manual test cases and 41 automated pytest functional and boundary checks linked in an RTM.",
+        "Logged 12 reproducible defects (3 P1 blockers, 5 P2 majors, 4 P3 minors) and verified fixes via retesting.",
+        "Wired GitHub Actions CI to verify every push cleanly."
       ],
-      tools: ["Pytest", "Python", "Regression Testing", "Excel Verification", "Boundary Checks", "Data QA"],
-      repo: "https://github.com/vishnu-varthan63/sales-mis-regression-automation-qa",
+      tools: ["STLC", "Test Cases", "Pytest", "RTM", "Defect Triage", "GitHub Actions CI"],
+      repo: "https://github.com/vishnu-varthan63/ecommerce-o2c-qa-testing-suite",
       live: "",
       images: [
-        { src: "./assets/images/qa_regression_pipeline.png", cap: "38/38 automated pytest checks passed and 398 data defects quarantined across 16,640 rows." }
+        { src: "./assets/images/qa_o2c_test_coverage.png", cap: "41 automated pytest + 27 manual test cases and 12 defects triaged by severity (P1–P3)." }
       ]
     },
     {
       kicker: "CASE FILE 04",
+      title: "REST API & SQL Database Validation Suite",
+      brief: "Created an automated backend QA framework running REST API contract assertions alongside SQL database integrity audits across 55,000 order records.",
+      outcomes: [
+        "Verified 16 REST API tests covering 200/201 happy paths, 400 bad inputs, 404 lookups, and 409 idempotent retries.",
+        "Audited 55,000 SQL rows via 6 integrity tests catching 800 duplicate IDs, 120 null customers, and 93 invalid quantities.",
+        "Verified zero orphan foreign keys across Star Schema tables and automated execution in GitHub Actions CI."
+      ],
+      tools: ["Python", "Pytest", "REST API Testing", "SQLite / MySQL", "GitHub Actions CI"],
+      repo: "https://github.com/vishnu-varthan63/api-and-sql-data-validation-qa",
+      live: "",
+      images: [
+        { src: "./assets/images/qa_api_sql_validation.png", cap: "SQL database audit (1,013 integrity defects caught) and REST API contract checks." }
+      ]
+    },
+    {
+      kicker: "CASE FILE 05",
+      title: "Sales MIS Regression Automation Suite",
+      brief: "Built an automated pytest regression suite verifying Excel Power Query transformations, data-quality quarantine rules, and ABC Pareto inventory formulas.",
+      outcomes: [
+        "Passed 8/8 automated pytest regression suites covering schema, duplicate guards, price boundaries, and formula math.",
+        "Quarantined 398 corrupted rows out of 16,640 SKU records (240 duplicates, 95 missing SKUs, 63 price anomalies).",
+        "Automated weekly QA regression verification inside GitHub Actions CI."
+      ],
+      tools: ["Pytest", "Python", "Regression Testing", "Excel Verification", "GitHub Actions CI"],
+      repo: "https://github.com/vishnu-varthan63/sales-mis-regression-automation-qa",
+      live: "",
+      images: [
+        { src: "./assets/images/qa_regression_pipeline.png", cap: "Automated pytest regression checks and 398 quarantined data defects across 16,640 rows." }
+      ]
+    },
+    {
+      kicker: "CASE FILE 06",
       title: "OmniCart UI Functional Test Target",
       brief: "Interactive dual-tab web target used to execute boundary testing, pre-pack self-cancellation cutoff verification, and Ops remark validation checks.",
       outcomes: [
@@ -68,7 +100,7 @@
         "Confirmed guest PII masking for customer phone and street address fields."
       ],
       tools: ["UI Testing", "Boundary Value", "Positive/Negative", "Chrome DevTools", "HTML/JS"],
-      repo: "https://github.com/vishnu-varthan63/ecommerce-o2c-qa-testing-suite",
+      repo: "https://github.com/vishnu-varthan63/playwright-ui-e2e-automation-qa",
       live: "./assets/wireframe.html",
       iframe: "./assets/wireframe.html",
       images: []
