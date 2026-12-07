@@ -12,38 +12,54 @@
   const casesData = [
     {
       kicker: "CASE FILE 01",
-      title: "Shipping & Container Tracking QA Suite",
-      brief: "Session-based exploratory testing and automated pytest suite for an ocean cargo tracking portal covering ISO container IDs, Bill of Lading validation, UTC ETAs, and EDI webhooks.",
+      title: "VesselWatch — Maritime Cargo QA Suite",
+      brief: "Risk-based exploratory testing and automated pytest + Selenium portal suite covering ISO 6346 Mod-11 container validation, SOLAS weights, EDI-315 idempotency, and 5-day port demurrage boundaries.",
       outcomes: [
-        "Logged 8 maritime exploratory defects (2 P1 blockers, 4 P2 majors, 2 P3 minors) including out-of-order EDI state reversals and negative timezone transit hours.",
-        "Automated 22 pytest boundary and state-machine checks covering 5.0-day demurrage SLA boundaries and duplicate webhook idempotency.",
-        "Configured GitHub Actions CI to run all 22 checks automatically on every commit."
+        "Logged 8 exploratory maritime defects covering Day-5 demurrage tariff rounding, ISO equipment category bypasses, and out-of-order EDI webhook reversals.",
+        "Automated 28 pytest assertions spanning multi-leg transshipment states, UTC port ETA deltas, SQLite ledger checks, and Selenium Explicit-Wait portal flows.",
+        "Configured GitHub Actions CI running headless Chrome tests and uploading pytest-html reports on every commit."
       ],
-      tools: ["Exploratory Testing", "Maritime Domain", "Pytest", "Boundary Value", "GitHub Actions CI"],
-      repo: "https://github.com/vishnu-varthan63/shipping-container-tracking-qa-suite",
+      tools: ["Selenium WebDriver", "Exploratory QA", "ISO 6346 / EDI-315", "Pytest BVA", "GitHub Actions CI"],
+      repo: "https://github.com/vishnu-varthan63/vesselwatch-cargo-qa",
       live: "",
       images: [
-        { src: "./assets/images/shipping_qa_coverage.png", cap: "22/22 passed pytest checks and 8 exploratory ocean-shipping bugs logged." }
+        { src: "./assets/images/vesselwatch_qa_exhibit.png", cap: "28/28 passed pytest + Selenium UI assertions and Day 0–12 demurrage tariff BVA verification." }
       ]
     },
     {
       kicker: "CASE FILE 02",
-      title: "Playwright Browser UI E2E Automation",
-      brief: "Headless Chromium/Chrome end-to-end UI test suite verifying interactive web workflows, boundary alert dialogs, mobile responsiveness, and HTML test execution reports.",
+      title: "ShopGuard — Selenium WebDriver POM Framework",
+      brief: "Maintainable Page Object Model (POM) automation framework built with Selenium WebDriver, Explicit & Fluent Waits, CSV data-driven matrix execution, and automatic screenshot capture on failure.",
       outcomes: [
-        "Automated 7 real browser E2E flows testing masked PII, pack cutoff rules, GST invoice button enablement, and 9 vs. 10-char remark validation.",
-        "Verified mobile 375x812 responsive rendering with zero horizontal overflow.",
-        "Generated self-contained pytest-html execution reports automatically inside GitHub Actions CI."
+        "Separated all ID, CSS, and dynamic XPath locators into BasePage, CheckoutPage, and ExceptionQueuePage objects with zero static sleeps.",
+        "Executed 11 headless Chrome E2E tests covering CSV promo/stock validation, stale-DOM row resolution, and 390px mobile overflow checks.",
+        "Implemented pytest failure hooks saving full-viewport PNG failure screenshots inside GitHub Actions CI artifacts."
       ],
-      tools: ["Playwright", "Headless Chromium", "Pytest-HTML", "UI E2E", "GitHub Actions CI"],
-      repo: "https://github.com/vishnu-varthan63/playwright-ui-e2e-automation-qa",
+      tools: ["Selenium WebDriver", "Page Object Model", "Explicit & Fluent Waits", "Data-Driven CSV", "Pytest Hooks"],
+      repo: "https://github.com/vishnu-varthan63/shopguard-selenium-pom",
       live: "",
       images: [
-        { src: "./assets/images/ui_e2e_summary.png", cap: "7/7 Playwright browser UI E2E flows passing across desktop and 375px mobile viewports." }
+        { src: "./assets/images/shopguard_pom_exhibit.png", cap: "Page Object Model layer architecture: BasePage Fluent Waits, CSV data matrix, and failure screenshot hooks." }
       ]
     },
     {
       kicker: "CASE FILE 03",
+      title: "LedgerCheck — API Contract, SLA & SQL Verifier",
+      brief: "Backend QA verification framework testing REST contract schemas, bearer auth, idempotency-key replay conflicts, sub-50ms p95 throughput SLAs, and SQL Star Schema reconciliation.",
+      outcomes: [
+        "Automated 13 pytest assertions validating HTTP 200/201, 400 negative schema payloads, 401 auth errors, 404 lookups, and 409 double-refund conflicts.",
+        "Verified sub-50ms p95 response latency across 200 sequential order captures with strict Idempotency-Key deduplication.",
+        "Enforced zero SQL orphans via LEFT JOIN, zero double captures via GROUP BY HAVING, and net balance reconciliation in SQLite."
+      ],
+      tools: ["REST API QA", "SQL Reconciliation", "Idempotency Testing", "Latency SLA", "GitHub Actions CI"],
+      repo: "https://github.com/vishnu-varthan63/ledgercheck-verifier",
+      live: "",
+      images: [
+        { src: "./assets/images/ledgercheck_exhibit.png", cap: "200-order batch latency p95 SLA curve and SQL Star Schema reconciliation gate results (13/13 PASS)." }
+      ]
+    },
+    {
+      kicker: "CASE FILE 04",
       title: "E-Commerce O2C Manual & Automated QA",
       brief: "Built a complete STLC testing suite for OmniCart's Order-to-Cash platform covering checkout inventory locks, rule-engine fraud holds, and GST tax splits.",
       outcomes: [
@@ -56,22 +72,6 @@
       live: "",
       images: [
         { src: "./assets/images/qa_o2c_test_coverage.png", cap: "41 automated pytest + 27 manual test cases and 12 defects triaged by severity (P1–P3)." }
-      ]
-    },
-    {
-      kicker: "CASE FILE 04",
-      title: "REST API & SQL Database Validation Suite",
-      brief: "Created an automated backend QA framework running REST API contract assertions alongside SQL database integrity audits across 55,000 order records.",
-      outcomes: [
-        "Verified 16 REST API tests covering 200/201 happy paths, 400 bad inputs, 404 lookups, and 409 idempotent retries.",
-        "Audited 55,000 SQL rows via 6 integrity tests catching 800 duplicate IDs, 120 null customers, and 93 invalid quantities.",
-        "Verified zero orphan foreign keys across Star Schema tables and automated execution in GitHub Actions CI."
-      ],
-      tools: ["Python", "Pytest", "REST API Testing", "SQLite / MySQL", "GitHub Actions CI"],
-      repo: "https://github.com/vishnu-varthan63/api-and-sql-data-validation-qa",
-      live: "",
-      images: [
-        { src: "./assets/images/qa_api_sql_validation.png", cap: "SQL database audit (1,013 integrity defects caught) and REST API contract checks." }
       ]
     },
     {
